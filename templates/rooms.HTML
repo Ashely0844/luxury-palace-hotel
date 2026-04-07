@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Rooms - LUXURY Palace Hotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <style>
+        body { background-color: #f8f9fa; margin: 0; font-family: 'serif'; }
+        .rooms-header { background: #162447; color: white; padding: 60px 20px; text-align: center; border-bottom: 5px solid #daa520; }
+        .room-container { max-width: 1200px; margin: 50px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; padding: 0 20px; }
+        .room-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
+        .room-card:hover { transform: translateY(-10px); }
+        .room-image { width: 100%; height: 250px; object-fit: cover; border-bottom: 4px solid #daa520; }
+        .room-details { padding: 25px; text-align: center; }
+        .room-details h3 { color: #162447; margin: 0 0 10px 0; }
+        .room-features { font-size: 0.9rem; color: #666; list-style: none; padding: 0; margin-bottom: 20px; }
+        .price-tag { font-size: 1.3rem; color: #daa520; font-weight: bold; margin-bottom: 20px; display: block; }
+        .book-btn { background: #162447; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; font-weight: bold; }
+        .book-btn:hover { background: #daa520; }
+        .nav-link { display: block; text-align: center; margin: 40px 0; color: #162447; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header class="rooms-header">
+        <h1>Experience Royal Comfort</h1>
+        <p>Select a suite tailored for your majesty</p>
+    </header>
+
+    <div class="room-container"> <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=800" alt="Deluxe" class="room-image">
+            <div class="room-details">
+                <h3>Deluxe King Suite</h3>
+                <ul class="room-features"><li>✨ King Bed</li><li>🌊 View</li></ul>
+                <span class="price-tag">60000 CFA/Night</span>
+                <a href="{{ url_for('booking') }}" class="book-btn">Book Now</a>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800" alt="Presidential" class="room-image">
+            <div class="room-details">
+                <h3>Presidential Suite</h3>
+                <ul class="room-features"><li>✨ Butler</li><li>🛁 Jacuzzi</li></ul>
+                <span class="price-tag">35000 CFA/Night</span>
+                <a href="{{ url_for('booking') }}" class="book-btn">Book Now</a>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=800" alt="Executive" class="room-image">
+            <div class="room-details">
+                <h3>Executive Twin Room</h3>
+                <ul class="room-features"><li>✨ Two Beds</li><li>☕ Coffee</li></ul>
+                <span class="price-tag">45000 CFA/Night</span>
+                <a href="{{ url_for('booking') }}" class="book-btn">Book Now</a>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="{{ url_for('static', filename='image/CORFONT.JPG') }}" alt="standard" class="room-image">
+            <div class="room-details">
+                <h3>standard</h3>
+                <ul class="room-features">
+                    <li>✨ One bed</li>
+                    <li>Clean and well spaced</li>
+                </ul>
+                <span class="price-tag">25000 CFA/Night</span>
+                <a href="{{ url_for('booking') }}" class="book-btn">Book Now</a>
+            </div>
+        </div>
+         <div class="room-card">
+            <img src="{{ url_for('static', filename='image/room4.JPG') }}" alt="CORFONT++" class="room-image">
+            <div class="room-details">
+                <h3>CORFONT++</h3>
+                <ul class="room-features">
+                    <li>✨ Two bed</li>
+                    <li>Clean and well spaced</li>
+                </ul>
+                <span class="price-tag">45000 CFA/Night&Day</span>
+                <a href="{{ url_for('booking') }}" class="book-btn">Book Now</a>
+            </div>
+        </div>
+        <div class="room-card">
+            <img src="{{ url_for('static', filename='image/room5.JPG') }}" alt="CORFONT+" class="room-image">
+            <div class="room-details">
+                <h3>CORFONT</h3>
+                <ul class="room-features">
+                    <li>✨ one bed</li>
+                    <li>with clean bathroom🛁</li>
+                    <li>Clean and confort</li>
+                </ul>
+                <span class="price-tag">35000 CFA/Night&Day</span>
+                <a href="{{ url_for('booking') }}" class="book-btn">Book Now</a>
+            </div>
+        </div>
+    </div> <a href="{{ url_for('welcome') }}" class="nav-link">← Return to Main Entrance</a>
+
+</body>
+</html>

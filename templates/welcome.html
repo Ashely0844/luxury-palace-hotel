@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXURY Palace Hotel</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}">
+</head>
+<body>
+    <div class="slideshow-container">
+        <div class="slide" style="background-image: url('{{ url_for('static', filename='images/hotel.jpg') }}');"></div>
+        <div class="slide" style="background-image: url('{{ url_for('static', filename='images/room.jpg') }}');"></div>
+        <div class="slide" style="background-image: url('{{ url_for('static', filename='images/pool.jpg') }}');"></div>
+        <div class="slide" style="background-image: url('{{ url_for('static', filename='images/hobby.jpg') }}');"></div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <header>
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Hotel logo" class="logo">
+    </header>
+
+    <main class="content-wrapper">
+        <h1 class="title">Welcome to LUXURY Palace Hotel</h1>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="subtitle">Where Luxury Meets Comfort</p>
+
+        <h2>Our Services</h2>
+        <div class="services">
+            <ul>
+                <li>✔ Luxury Room & Suites</li>
+                <li>✔ Swimming Pool</li>
+                <li>✔ Free Wi-Fi</li>
+                <li>✔ 24/7 Room Service</li>
+                <li>✔ Restaurant & Bar</li>
+                <li>✔ Conference Hall</li>
+                <li>✔ Airport Pickup</li>
+            </ul>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn signup" onclick="location.href='{{ url_for('signup') }}'">Sign up</button>
+            <button class="btn login" onclick="location.href='{{ url_for('login') }}'">Login</button>
+        </div>
+    </main>
+</body>
+</html>

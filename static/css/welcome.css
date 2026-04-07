@@ -1,0 +1,76 @@
+body{
+    margin: 0;
+    font-family: Arial,sans-serif;
+    text-align: center;
+    background: linear-gradient(to bottom,#e7ebf0,#5c86b3);
+}
+header{
+    padding: 20px 0;
+}
+.logo{
+    width: 140px;
+    border-radius:10px ;
+}
+.title{
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.star{
+    color:gold;
+    font: size 30px;
+    margin: 5px 0;
+}
+.subtitle{
+    font-size: 18px;
+    opacity: 0.7;
+}
+.services-box{
+    background: white;
+    width: 330px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 3px 10px rgb(0,0,0,0.2);
+}
+.services-box h2{
+    font-size:22px
+    margin-bottom 10px;
+}
+.services-box ul{
+    list-style-type: disc;
+    margin: 0;
+    padding-left: 20px;
+    line-height: 25px;
+}
+.services-box li{
+    margin: 8px 0;
+}
+.service{
+    margin-top: 10px;
+    text-align: left;
+    display:inline-block;
+}
+.btn-group{
+    margin-top: 20px;
+}
+.btn{
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+.signup:hover{
+    background: #004d99;
+}
+.login{
+    background:#ffcc00;
+    color:black;
+}
+.login:hover{
+    background: #e6b800;
+}
+

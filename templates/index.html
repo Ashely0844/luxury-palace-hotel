@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - LUXURY Palace Hotel</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #daa520;
+            --navy: #0a192f;
+            --white: #ffffff;
+        }
+
+        body { font-family: 'Poppins', sans-serif; margin: 0; background-color: #f8f9fa; }
+
+        /* --- HEADER & NAV --- */
+        header.container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: var(--navy);
+            color: white;
+        }
+
+        .logo-area img { height: 50px; }
+
+        .name { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); }
+
+        .lb a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .lb a:hover { color: var(--gold); }
+
+        /* --- HERO SECTION --- */
+        .body-content-layout {
+            background: linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.7)),
+                        url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-text { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 10px; }
+        .stars { color: var(--gold); font-size: 1.5rem; margin-bottom: 20px; }
+
+        .register-btn {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* --- ROOM GRID --- */
+        .featured-rooms { padding: 80px 5%; text-align: center; background: white; }
+        .section-subtitle { color: var(--gold); letter-spacing: 3px; font-size: 0.8rem; font-weight: bold; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--navy); margin-top: 10px; }
+
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 50px auto 0;
+        }
+
+        .room-card {
+            background: white;
+            border: 1px solid #eee;
+            transition: 0.4s;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .room-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+
+        .room-image-box { height: 250px; position: relative; overflow: hidden; }
+        .room-image-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .room-tag {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: var(--gold);
+            color: white;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .room-info { padding: 25px; }
+        .room-info h3 { font-family: 'Playfair Display', serif; color: var(--navy); margin-bottom: 10px; }
+        .room-info p { color: #666; font-size: 0.9rem; line-height: 1.6; }
+
+        .book-now-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .book-now-btn:hover { background: var(--gold); color: white; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--navy); color: white; padding: 60px 5% 20px; margin-top: 50px; }
+        .footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+        .footer-section { flex: 1; min-width: 250px; }
+        .footer-section h4 { color: var(--gold); margin-bottom: 20px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; padding-top: 20px; text-align: center; font-size: 0.8rem; color: #999; }
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <div class="logo-area">
+            <img src="{{ url_for('static', filename='image/logo.png') }}" alt="Logo">
+        </div>
+        <div class="name">LUXURY Palace Hotel</div>
+        <nav class="lb">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('rooms') }}">Rooms</a>
+            <a href="{{ url_for('amenities') }}">AMENITIES</a>
+            <a href="{{ url_for('booking') }}">Booking</a>
+            <a href="{{ url_for('login') }}">Staff Login</a>
+        </nav>
+    </header>
+
+    <section class="body-content-layout">
+        <div class="hero-section-center">
+            <h1 class="hero-text">WHERE LUXURY MEETS COMFORT</h1>
+            <div class="stars">★★★★★</div>
+            <button class="register-btn" onclick="window.location.href='{{ url_for('signup') }}'">Register Now</button>
+        </div>
+    </section>
+
+    <section class="featured-rooms">
+        <div class="section-subtitle">ACCOMMODATIONS</div>
+        <h2 class="section-title">Experience Our Suites</h2>
+
+        <div class="room-grid">
+            {% for room in rooms %}
+            <div class="room-card">
+                <div class="room-image-box">
+                    <div class="room-tag">AVAILABLE</div>
+                    {% set rtype = room.room_type | lower %}
+                    {% if 'standard' in rtype %}
+                        <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=800" alt="Standard">
+                    {% elif 'deluxe' in rtype %}
+                        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=800" alt="Deluxe">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=800" alt="Suite">
+                    {% endif %}
+                </div>
+                <div class="room-info">
+                    <h3>{{ room.room_type }}</h3>
+                    <p><strong>Room {{ room.room_no }}</strong></p>
+                    <p>Immerse yourself in a sanctuary of sophistication. Our {{ room.room_type }} offers world-class amenities and unrivaled views.</p>
+                    <a href="{{ url_for('booking') }}" class="book-now-btn">BOOK THIS ROOM</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>LUXURY Palace Hotel</h4>
+                <p>Elegance defined by every detail. A royal sanctuary where every guest is treated like royalty.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Get in Touch</h4>
+                <p>Email: contact@palace.com</p>
+                <p>Phone: +237 6XX XXX XXX</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LUXURY Palace Hotel. Designed by TCHINDA ASHLEY.</p>
+        </div>
+        <div id="offline-warning" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background: #ff4d4d; color: white; padding: 15px 30px; border: 2px solid #daa520; z-index: 10000; font-weight: bold; border-radius: 5px; box-shadow: 0 0 15px rgba(0,0,0,0.5);">
+    ⚠️ NETWORK LOST: Please do not refresh. Data will not save.
+</div>
+
+<script>
+    window.addEventListener('offline', function() {
+        document.getElementById('offline-warning').style.display = 'block';
+    });
+
+    window.addEventListener('online', function() {
+        document.getElementById('offline-warning').style.display = 'none';
+        alert("Network Restored! You can now resume bookings.");
+    });
+</script>
+    </footer>
+
+</body>
+</html>

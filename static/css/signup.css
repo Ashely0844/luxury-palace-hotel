@@ -1,0 +1,113 @@
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: #162447;
+}
+
+.signup-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Better for mobile screens */
+    padding: 20px;
+}
+
+.signup-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border-top: 5px solid #daa520;
+}
+
+h2 { color: #162447; margin-bottom: 5px; text-transform: uppercase; }
+.subtitle { color: #777; font-size: 0.9em; margin-bottom: 25px; }
+
+/* 🌟 Added extra margin to separate the two password blocks */
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+label { display: block; font-weight: bold; margin-bottom: 5px; color: #162447; font-size: 0.9em; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: #daa520;
+    box-shadow: 0 0 5px rgba(218, 165, 32, 0.3);
+}
+
+/* 🌟 Container for the Password + Eye Icon */
+.password-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* 🌟 Ensures the text never goes under the Eye/Lock */
+.password-input-container input {
+    padding-right: 45px;
+}
+
+.toggle-eye {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    color: #162447;
+    font-size: 1.2rem;
+    user-select: none;
+    z-index: 5; /* Keeps icon on top */
+}
+
+.toggle-eye:hover {
+    color: #daa520;
+}
+
+.signup-btn {
+    width: 100%;
+    padding: 15px;
+    background: #daa520;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.signup-btn:hover {
+    background: #b8860b;
+    box-shadow: 0 5px 15px rgba(218, 165, 32, 0.4);
+}
+
+.error-text {
+    color: #d9534f;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-top: 5px;
+    display: block;
+}
+
+/* 🌟 New: Style for when passwords MATCH (Success state) */
+.match-success {
+    border-color: #28a745 !important;
+}

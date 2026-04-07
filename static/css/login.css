@@ -1,0 +1,130 @@
+/* General Page Styling */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: #162447; /* Luxury Navy Blue */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Login Card Container */
+.signup-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    border-top: 5px solid #daa520; /* Gold Header Line */
+}
+
+h2 {
+    color: #162447;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 30px;
+}
+
+/* Form Layout */
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #162447;
+    font-size: 0.85em;
+}
+
+/* Input Fields */
+input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    font-size: 1rem;
+    box-sizing: border-box; /* Critical for icon spacing */
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    border-color: #daa520; /* Gold glow on focus */
+}
+
+/* 🌟 The Eye-to-Lock Icon Container */
+.password-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Extra space on the right of input for the icon */
+.password-input-container input {
+    padding-right: 45px;
+}
+
+.toggle-eye {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    color: #162447;
+    font-size: 1.2rem;
+    user-select: none; /* Prevents text selection on click */
+}
+
+.toggle-eye:hover {
+    color: #daa520;
+}
+
+/* Login Button */
+.signup-btn {
+    width: 100%;
+    padding: 14px;
+    background: #daa520; /* Gold */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.3s ease, transform 0.1s;
+}
+
+.signup-btn:hover {
+    background: #b8860b;
+}
+
+.signup-btn:active {
+    transform: scale(0.98); /* Button click effect */
+}
+
+/* Link at the bottom */
+.footer-text {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #444;
+}
+
+.footer-text a {
+    color: #daa520;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}

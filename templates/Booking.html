@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Stay - LUXURY Palace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .booking-container { max-width: 600px; margin: 50px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .payment-options { display: flex; gap: 20px; margin: 20px 0; }
+        .payment-card { flex: 1; border: 2px solid #eee; border-radius: 10px; padding: 15px; text-align: center; cursor: pointer; transition: 0.3s; position: relative; }
+        .payment-card img { width: 60px; height: 40px; object-fit: contain; margin-bottom: 10px; }
+        .payment-card input { display: none; }
+        .payment-card:hover { border-color: #daa520; }
+        .selected-method { border: 2px solid #daa520; background: #fffdf5; box-shadow: 0 4px 10px rgba(218, 165, 32, 0.2); }
+        .price-display { background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 5px solid #daa520; }
+        .btn-pay { width: 100%; background: #2c3e50; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 1.1rem; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-pay:hover { background: #daa520; transform: translateY(-2px); }
+        label { font-weight: 600; color: #2c3e50; display: block; margin-bottom: 5px; }
+        .input-field { width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+    </style>
+</head>
+<body style="background: #f4f7f6; font-family: 'Segoe UI', Tahoma, sans-serif;">
+
+    <div class="booking-container">
+        <h2 style="text-align: center; color: #2c3e50; margin-bottom: 5px;">Confirm Your Reservation</h2>
+        <p style="text-align: center; color: #7f8c8d; margin-bottom: 25px;">Secure Payment via Mobile Money</p>
+
+        <form action="{{ url_for('booking') }}" method="POST">
+            <label>Full Name</label>
+            <input type="text" name="guest_name" class="input-field" required placeholder="Enter your full name">
+
+            <label>Select Your Room</label>
+            <select name="room_number" id="room_select" class="input-field" required onchange="updatePrice()">
+                <option value="" disabled selected>Choose an available room...</option>
+                {% for room in rooms %}
+                    <option value="{{ room.room_no }}"
+                            data-price="{{ '45000' if 'Suite' in room.room_type else '25000' }}">
+                        Room {{ room.room_no }} - {{ room.room_type }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Check-in Date</label>
+            <input type="date" name="booking_date" class="input-field" required>
+
+            <div class="price-display">
+                <span style="color: #666; font-size: 0.9rem;">Total Amount to Pay:</span>
+                <h2 id="display_price" style="margin: 5px 0; color: #2c3e50;">0 XAF</h2>
+            </div>
+
+            <label>Select Payment Method</label>
+            <div class="payment-options">
+                <label class="payment-card" id="mtn-label">
+                    <input type="radio" name="payment_method" value="MTN" required onclick="highlight('mtn-label')">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/New-mtn-logo.jpg" alt="MTN">
+                    <div style="font-size: 0.9rem;">MTN MoMo</div>
+                </label>
+
+                <label class="payment-card" id="orange-label">
+                    <input type="radio" name="payment_method" value="ORANGE" onclick="highlight('orange-label')">
+                    <img src="{{ url_for('static', filename='image/orange.png') }}" alt="Orange">
+                    <div style="font-size: 0.9rem;">Orange Money</div>
+                </label>
+            </div>
+
+           <div class="form-group">
+    <label for="phone">Phone Number</label>
+    <input type="tel"
+           id="phone"
+           name="phone"
+           placeholder="6XXXXXXXX"
+           pattern="[0-9]{9}"
+           maxlength="9"
+           minlength="9"
+           oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+           required>
+    <small style="color: #666;">Format: 9 digits (e.g., 6xxxxxxxxx)</small>
+</div>
+            <p style="font-size: 0.8rem; color: #e67e22; margin-bottom: 20px;">
+                *Follow the prompt on your phone to enter your PIN after clicking the button below.
+            </p>
+
+            <button type="submit" class="btn-pay">Pay & Confirm Booking</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('rooms') }}" style="color: #7f8c8d; text-decoration: none; font-size: 0.9rem;">← Back to Rooms</a>
+        </div>
+    </div>
+
+    <script>
+        function highlight(id) {
+            document.getElementById('mtn-label').classList.remove('selected-method');
+            document.getElementById('orange-label').classList.remove('selected-method');
+            document.getElementById(id).classList.add('selected-method');
+        }
+
+        function updatePrice() {
+            const select = document.getElementById('room_select');
+            const price = select.options[select.selectedIndex].getAttribute('data-price');
+            document.getElementById('display_price').innerText = parseInt(price).toLocaleString() + " XAF";
+        }
+    </script>
+</body>
+</html>

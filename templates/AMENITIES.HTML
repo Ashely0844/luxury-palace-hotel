@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amenities - LUXURY Palace Hotel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <style>
+        body { background-color: #f8f9fa; margin: 0; font-family: 'serif'; }
+
+        .amenities-header {
+            background: #162447;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 5px solid #daa520;
+        }
+
+        .amenity-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .amenity-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .amenity-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .amenity-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .amenity-info h3 {
+            color: #162447;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .amenity-info p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .gold-divider {
+            width: 50px;
+            height: 3px;
+            background: #daa520;
+            margin: 0 auto 20px;
+        }
+
+        .nav-link {
+            display: block;
+            text-align: center;
+            margin: 40px 0;
+            color: #162447;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="amenities-header">
+        <h1>World-Class Amenities</h1>
+        <p>Refined luxury in every detail of your stay</p>
+    </header>
+
+    <div class="amenity-container">
+        <div class="amenity-card">
+            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=800" alt="Infinity Pool" class="amenity-image">
+            <div class="amenity-info">
+                <h3>Infinity Pool</h3>
+                <div class="gold-divider"></div>
+                <p>Take a dip in our temperature-controlled rooftop pool overlooking the stunning city skyline.</p>
+            </div>
+        </div>
+
+        <div class="amenity-card">
+             <img src="{{ url_for('static', filename='image/P1.JPG') }}" alt="Royal spa" class="amenity-image">
+            <div class="amenity-info">
+                <h3>Royal Spa</h3>
+                <div class="gold-divider"></div>
+                <p>Relax your body and soul with our signature massage therapies and premium skin treatments.</p>
+            </div>
+        </div>
+
+        <div class="amenity-card">
+              <img src="{{ url_for('static', filename='image/P3.JPG') }}"  alt="Gourmet Restaurant" class="amenity-image">
+            <div class="amenity-info">
+                <h3>Gourmet Dining</h3>
+                <div class="gold-divider"></div>
+                <p>Experience culinary excellence with dishes prepared by world-renowned chefs 24/7.</p>
+            </div>
+        </div>
+
+        <div class="amenity-card">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800" alt="Fitness Center" class="amenity-image">
+            <div class="amenity-info">
+                <h3>Fitness Center</h3>
+                <div class="gold-divider"></div>
+                <p>Maintain your health with state-of-the-art equipment and personal training sessions.</p>
+            </div>
+        </div>
+         <div class="amenity-card">
+              <img src="{{ url_for('static', filename='image/P2.JPG') }}"  alt="banquet hall" class="amenity-image">
+            <div class="amenity-info">
+                <h3>Banquet hall</h3>
+                <div class="gold-divider"></div>
+                <p>A prestigious,elegant,and well-maintained event hall with a capacity of over 500 guests.</p>
+            </div>
+        </div>
+    </div>
+
+    <a href="{{ url_for('welcome') }}" class="nav-link">← Back to Main Entrance</a>
+
+</body>
+</html>
